@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Repaso de Conectores y Marcadores</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Diseño: columna centrada, tarjetas de borde segmentado; un solo tema claro pedido por la usuaria */
+:root{--bg:#fff;--ink:#3d3a52;--soft:#6f6b86;--line:#b9b3d6;
+--lila:#eee9fb;--lila-l:#a99be0;--menta:#e3f6ec;--menta-l:#7fc6a0;--durazno:#fdebdd;--durazno-l:#e9ac7c;
+--rosa:#fbe3ec;--rosa-l:#df93ae;--celeste:#e2f1fb;
+--titulo:'Quicksand',system-ui,sans-serif;--texto:'Nunito',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--texto);font-size:16px;line-height:1.5;text-align:center;
+padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+main{max-width:920px;margin:0 auto}
+h1,h2{font-family:var(--titulo);text-wrap:balance;margin:0}
+h1{font-size:1.75rem}h2{font-size:1.2rem}
+header p{color:var(--soft);margin:6px auto 0;max-width:56ch}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+button{font:700 .95rem var(--texto);color:var(--ink);background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:9px 18px;cursor:pointer}
+button:hover:not(:disabled){background:var(--lila)}
+button:focus-visible{outline:3px solid var(--lila-l);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lila);border-color:var(--lila-l)}
+button:disabled{cursor:default}
+.guia{border:2px dashed var(--line);border-radius:16px;padding:10px 16px;font-size:.9rem;margin:18px auto 0;max-width:560px}
+.grupo{--t:var(--lila);--b:var(--lila-l);margin-top:26px}
+.eteres,.aminoacidos{--t:var(--celeste);--b:#86bfe0}.aldehidos,.aminas{--t:var(--rosa);--b:var(--rosa-l)}.acidos,.heterociclos{--t:var(--lila);--b:var(--lila-l)}.nitro{--t:var(--durazno);--b:var(--durazno-l)}
+.fenoles{--t:var(--menta);--b:var(--menta-l)}.anhidridos{--t:var(--durazno);--b:var(--durazno-l)}
+.grupo h2{border-bottom:2px dashed var(--b);padding-bottom:8px;margin-bottom:16px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.carta{perspective:900px;padding:0;border:0;background:none;width:100%;display:grid;min-width:0}
+.carta:hover:not(:disabled){background:none}
+.giro{display:grid;width:100%;transform-style:preserve-3d;transition:transform .5s;min-width:0}
+.carta.vuelta .giro{transform:rotateY(180deg)}
+.cara{grid-area:1/1;min-height:220px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;
+border:2px dashed var(--b);border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg);overflow-wrap:anywhere}
+.atras{transform:rotateY(180deg);background:var(--t)}
+.cara svg{width:100%;height:188px}
+.nota{display:block;font-size:.75rem;font-weight:600;border-top:2px dashed var(--b);padding-top:6px}
+.nom{display:block;font-size:1.1rem}
+.tipo{display:block;font-size:.75rem;font-weight:600;color:var(--soft)}
+.panel{--t:var(--lila);--b:var(--lila-l);max-width:560px;margin:0 auto;border:2px dashed var(--b);border-radius:20px;padding:20px 16px}
+.dibujo{display:flex;justify-content:center;align-items:center;min-height:200px;margin:8px 0}
+.dibujo svg{max-width:100%;height:auto}
+.opciones{display:grid;gap:10px;margin-top:10px}
+.opciones button.bien{background:var(--menta);border-color:var(--menta-l);border-style:solid}
+.opciones button.mal{background:var(--rosa);border-color:var(--rosa-l);border-style:solid}
+.barra{height:10px;border:2px dashed var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.barra i{display:block;height:100%;background:var(--celeste)}
+#aviso{min-height:3em;margin:14px 0 4px;font-weight:700}
+.falla{border-top:2px dashed var(--line);padding:12px 0}
+@media (prefers-reduced-motion:reduce){.giro{transition:none}}
+
+:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+.rejilla{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cara{min-height:130px}
+.c0{--t:var(--lila);--b:var(--lila-l)}.c1{--t:var(--rosa);--b:var(--rosa-l)}.c2{--t:var(--menta);--b:var(--menta-l)}.c3{--t:var(--durazno);--b:var(--durazno-l)}.c4{--t:var(--celeste);--b:#86bfe0}
+.palabra{font:700 1.15rem var(--titulo)}
+.dibujo{min-height:80px}.dibujo .palabra{font-size:1.5rem}
+.ficha{border:2px dashed var(--b);background:var(--t);border-radius:18px;padding:14px;margin:12px auto;max-width:560px}
+.ficha h3{font:700 1.05rem var(--titulo);margin:0}.ficha p{margin:6px 0 0}
+.ficha .fn{font-size:.85rem;color:var(--soft)}
+</style>
+<main>
+<header>
+<h1>Conectores y marcadores</h1>
+<p>Tema 7: conectores. Tema 8: marcadores del discurso.</p>
+<div class="guia">Algunas palabras cambian de grupo según el tema. Fíjate de qué tema es cada pregunta.</div>
+</header>
+<nav class="fila">
+<button id="tabF" aria-pressed="true">Flashcards</button>
+<button id="tabS" aria-pressed="false">Simulacro</button>
+<button id="tabR" aria-pressed="false">Resumen</button>
+</nav>
+<section id="flash">
+<p>Toca una tarjeta para darle la vuelta.</p>
+<div class="fila" id="filtro"></div>
+<div class="fila"><button id="mezclar">Mezclar</button><button id="tapar">Tapar todas</button></div>
+<div id="mazos"></div>
+</section>
+<section id="simu" hidden>
+<div class="fila" id="temas"></div>
+<div class="fila" id="largo"></div>
+<div class="panel" id="panel"></div>
+</section>
+<section id="resu" hidden></section>
+<footer style="margin-top:40px;font-size:.72rem;color:var(--soft)">Elaborado por Lic. Kate L. Fernandez Saavedra · Cel. 77580155</footer>
+</main>
+<script>
+/* [tema, nombre, grupo, palabras, función] */
+const cats=[
+[7,'Conector de avance (aditivo y comparativo)','','y|además|también|asimismo|igualmente|es más|más aún|en segundo (en tercer…) lugar|en este sentido|a continuación|del mismo modo|análogamente|de modo similar|incluso','Indica que las ideas siguen una misma dirección o enfoque.'],
+[7,'Conector de énfasis','','es más|más aún|vale la pena decir|lo más importante|la idea central es|en efecto|en definitiva|en realidad','Indica énfasis o significado especial.'],
+[7,'Conector de repetición o reformulación','','es decir|o sea|esto es|en otras palabras|dicho de otro modo','Indica que se reitera una idea o se enuncia brevemente el contenido de ideas anteriormente expresadas.'],
+[7,'Conector de ejemplificación','','por ejemplo|así|para ilustrar|en el caso de|para citar un caso','Indica casos concretos, situaciones como ejemplos.'],
+[7,'Conector de conclusión','','finalmente|para concluir|en conclusión|para finalizar|por tanto|por consiguiente|por lo tanto|por eso|entonces|en resumen|en una palabra|en breve|en síntesis|para sintetizar|por todo lo anterior|en pocas palabras','Indica una conclusión.'],
+[7,'Conector de retroceso o de oposición','','a pesar de todo|pero|sin embargo|no obstante|por otra parte|sino que|en cambio|por el contrario|desde una perspectiva opuesta|aunque|en contraste|en el polo opuesto','Indica un cambio en la dirección de las ideas; generalmente se expresa en oposiciones o contrastes al pensamiento que se desarrolla.'],
+[7,'Conector de causa y efecto','','porque|ya que|puesto que|pues|por esta razón|por este motivo|por eso|en tal caso','Establece relaciones de causa y efecto.'],
+[8,'Comentador','Estructuradores de la información','pues|bien|pues bien|así las cosas'],
+[8,'Ordenador de apertura','Estructuradores de la información','en primer lugar|primeramente|por una parte|por un lado'],
+[8,'Ordenador de continuidad','Estructuradores de la información','en segundo lugar|por otra parte|así mismo|igualmente|después|luego'],
+[8,'Ordenador de cierre','Estructuradores de la información','por último|en fin|finalmente|en último lugar'],
+[8,'Digresor','Estructuradores de la información','por cierto|a propósito|a todo esto|dicho sea de paso'],
+[8,'Conector aditivo (miembros del mismo tipo)','Conectores','incluso|es más'],
+[8,'Conector aditivo (miembros no del mismo tipo)','Conectores','además|encima|aparte|por añadidura'],
+[8,'Conector consecutivo','Conectores','pues|así pues|por tanto|por consiguiente|de ahí|en consecuencia'],
+[8,'Conector contraargumentativo','Conectores','en cambio|por el contrario|sin embargo|no obstante|con todo|ahora bien'],
+[8,'Reformulador explicativo','Reformuladores','o sea|es decir|esto es|a saber|en otras palabras'],
+[8,'Reformulador rectificativo','Reformuladores','mejor dicho|más bien'],
+[8,'Reformulador de distanciamiento','Reformuladores','en cualquier caso|en todo caso|de todas formas'],
+[8,'Reformulador recapitulativo','Reformuladores','en suma|en conclusión|en resumen|en síntesis'],
+[8,'Operador de refuerzo argumentativo','Operadores discursivos','en realidad|en el fondo|de hecho|en efecto'],
+[8,'Operador de concreción','Operadores discursivos','por ejemplo|en especial|en concreto'],
+[8,'Operador de formulación','Operadores discursivos','bueno'],
+[8,'Marcador de control o contacto','De control o contacto','hombre|mujer|oiga|mira|oye']
+].map(([t,n,g,p,f],i)=>({t,n,g,p:p.split('|'),f,c:'c'+i%5}));
+const temas={7:'Tema 7: conectores',8:'Tema 8: marcadores'};
+/* una entrada por palabra y tema, con todos sus tipos */
+const datos=[];
+cats.forEach(c=>c.p.forEach(w=>{let x=datos.find(d=>d.w==w&&d.t==c.t);if(!x)datos.push(x={w,t:c.t,cs:[]});x.cs.push(c)}));
+
+const $=id=>document.getElementById(id);
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const otro=x=>{const o=datos.find(d=>d.w==x.w&&d.t!=x.t);return o?`En el tema ${o.t} es: ${o.cs.map(c=>c.n).join(' / ')}.`:''};
+const dorso=x=>x.cs.map(c=>`<span><b class="nom">${c.n}</b><span class="tipo">${c.g}</span></span>`).join('')+(otro(x)?`<span class="nota">${otro(x)}</span>`:'');
+
+let ver_t='7';
+function mazos(){
+ $('mazos').innerHTML='';
+ for(const t in temas){
+  if(ver_t!='todo'&&ver_t!=t)continue;
+  const lista=mezcla(datos.filter(x=>x.t==t));
+  const s=document.createElement('div');s.className='grupo '+(t==7?'c0':'c2');
+  s.innerHTML=`<h2>${temas[t]} (${lista.length})</h2><div class="rejilla"></div>`;
+  lista.forEach(x=>{
+   const c=document.createElement('button');c.className='carta';c.setAttribute('aria-pressed','false');
+   c.innerHTML=`<span class="giro"><span class="cara"><span class="palabra">${x.w}</span><span class="tipo">Tema ${x.t}</span></span><span class="cara atras" aria-hidden="true">${dorso(x)}</span></span>`;
+   c.onclick=()=>voltear(c,!c.classList.contains('vuelta'));
+   s.lastChild.append(c);
+  });
+  $('mazos').append(s);
+ }
+}
+function voltear(c,v){c.classList.toggle('vuelta',v);c.setAttribute('aria-pressed',v);
+ c.querySelector('.atras').setAttribute('aria-hidden',!v);c.querySelector('.cara').setAttribute('aria-hidden',v)}
+$('mezclar').onclick=mazos;
+$('tapar').onclick=()=>document.querySelectorAll('.carta').forEach(c=>voltear(c,false));
+
+/* ---- simulacro ---- */
+function crear(x){
+ const delTema=cats.filter(c=>c.t==x.t),c=x.cs[Math.random()*x.cs.length|0],r=Math.random();
+ const nota=(x.cs.length>1?`En este tema «${x.w}» figura en: ${x.cs.map(k=>k.n).join(' y ')}. `:'')+otro(x);
+ if(r<.4){ // palabra entre cuatro
+  const mal=mezcla(datos.filter(d=>d.t==x.t&&!d.cs.includes(c))).slice(0,3).map(d=>d.w);
+  return {x,muestra:c.n,texto:`Tema ${x.t}: ¿cuál de estas expresiones es de este tipo?`,ok:x.w,ops:[x.w,...mal],nota};
+ }
+ const mal=mezcla(delTema.filter(k=>!x.cs.includes(k))).slice(0,3);
+ if(x.t==7&&r>.85) // función
+  return {x,muestra:x.w,texto:'Tema 7: ¿qué función cumple este conector?',ok:c.f,ops:[c.f,...mal.map(k=>k.f)],nota:c.n+'. '+nota};
+ return {x,muestra:x.w,texto:`Tema ${x.t}: ¿qué tipo de ${x.t==7?'conector':'marcador'} es?`,ok:c.n,ops:[c.n,...mal.map(k=>k.n)],nota};
+}
+let tema='todo',cuantas=20,cola=[],i=0,puntos=0,fallas=[];
+function empezar(lista){
+ if(lista)cola=mezcla(lista);else{cola=mezcla(datos.filter(x=>tema=='todo'||x.t==tema));if(cuantas)cola=cola.slice(0,cuantas)}
+ i=0;puntos=0;fallas=[];pregunta()}
+function pregunta(){
+ const q=crear(cola[i]),p=$('panel');
+ p.innerHTML=`<h2>Pregunta ${i+1} de ${cola.length}</h2><div class="barra"><i style="width:${i/cola.length*100}%"></i></div>
+ <div class="dibujo"><span class="palabra">${q.muestra}</span></div><p><b>${q.texto}</b></p><div class="opciones"></div><p id="aviso" aria-live="polite"></p><div id="sig"></div>`;
+ const caja=p.querySelector('.opciones');
+ mezcla(q.ops).forEach(op=>{
+  const b=document.createElement('button');b.textContent=op;
+  b.onclick=()=>{
+   const ok=op==q.ok;
+   caja.querySelectorAll('button').forEach(o=>{o.disabled=true;if(o.textContent==q.ok)o.classList.add('bien')});
+   if(ok)puntos++;else{b.classList.add('mal');fallas.push(q.x)}
+   $('aviso').textContent=(ok?'Correcto. ':'Incorrecto. La respuesta es: '+q.ok+' ')+' '+q.nota;
+   const s=document.createElement('button');s.textContent=i+1<cola.length?'Siguiente':'Ver resultado';
+   s.onclick=()=>{i++;i<cola.length?pregunta():final()};$('sig').append(s);
+  };
+  caja.append(b);
+ });
+}
+function final(){
+ const p=$('panel');
+ p.innerHTML=`<h2>Resultado: ${puntos} de ${cola.length}</h2><p>${fallas.length?'Repasa estas antes del examen.':'Acertaste todas.'}</p>`+
+ fallas.map(x=>`<div class="falla"><span class="palabra">${x.w}</span><span class="tipo">Tema ${x.t}</span>${dorso(x)}</div>`).join('')+'<div class="fila" id="acc"></div>';
+ const boton=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('acc').append(b)};
+ if(fallas.length){const f=fallas.slice();boton('Practicar las falladas',()=>empezar(f))}
+ boton('Empezar de nuevo',()=>empezar());
+}
+function chips(id,ops,actual,al){
+ ops.forEach(([k,t])=>{
+  const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==actual);
+  b.onclick=()=>{[...$(id).children].forEach(o=>o.setAttribute('aria-pressed',o==b));al(k)};
+  $(id).append(b);
+ });
+}
+const filtros=[['todo','Todo'],...Object.entries(temas)];
+chips('filtro',filtros,ver_t,k=>{ver_t=k;mazos()});
+chips('temas',filtros,tema,k=>{tema=k;empezar()});
+chips('largo',[[10,'10 preguntas'],[20,'20 preguntas'],[0,'Todas']],cuantas,k=>{cuantas=k;empezar()});
+$('resu').innerHTML=Object.keys(temas).map(t=>`<h2 style="margin-top:26px">${temas[t]}</h2>`+cats.filter(c=>c.t==t).map(c=>`<div class="ficha ${c.c}"><h3>${c.n}</h3>${c.g?`<p class="fn">${c.g}</p>`:''}${c.f?`<p class="fn">${c.f}</p>`:''}<p>${c.p.join(', ')}</p></div>`).join('')).join('');
+const vistas={tabF:'flash',tabS:'simu',tabR:'resu'};
+for(const k in vistas)$(k).onclick=()=>{for(const o in vistas){$(vistas[o]).hidden=o!=k;$(o).setAttribute('aria-pressed',o==k)}};
+mazos();empezar();
+</script>
+
+</body></html>
